@@ -183,10 +183,15 @@ python-data-toolkit/
 │   └── 04_sql_analysis.py
 └── tests/
     ├── conftest.py
-    ├── test_data_cleaner.py
     ├── test_anomaly_detector.py
+    ├── test_anomaly_detector_edge_cases.py
+    ├── test_cli.py
+    ├── test_data_cleaner.py
+    ├── test_data_cleaner_edge_cases.py
+    ├── test_query_optimizer.py
+    ├── test_query_optimizer_edge_cases.py
     ├── test_report_generator.py
-    └── test_query_optimizer.py
+    └── test_report_generator_edge_cases.py
 ```
 
 ## Error Handling
@@ -210,13 +215,14 @@ pytest tests/ -v
 
 | Module | Tests | Status |
 |--------|-------|--------|
-| `DataCleaner` | 20 | ✓ Complete |
-| `AnomalyDetector` | 7 | ✓ Complete |
-| `ReportGenerator` | 5 | ✓ Complete |
-| `QueryOptimizer` | 6 | ✓ Complete |
-| **Total** | **38** | ✓ **All passing** |
+| `DataCleaner` | 33 | ✓ Complete |
+| `AnomalyDetector` | 18 | ✓ Complete |
+| `ReportGenerator` | 17 | ✓ Complete |
+| `QueryOptimizer` | 15 | ✓ Complete |
+| `CLI` | 12 | ✓ Complete |
+| **Total** | **95** | ✓ **All passing** |
 
-**Code coverage:** 68% ([measured by Codecov](https://codecov.io/gh/JCbral04/python-data-toolkit))
+**Code coverage:** [tracked by Codecov](https://codecov.io/gh/JCbral04/python-data-toolkit)
 
 ### Tested Scenarios
 
@@ -241,9 +247,17 @@ pytest tests/ -v
 - Error handling: invalid format
 
 **QueryOptimizer:**
-- `analyze`: basic SELECT, SELECT * detection, empty query
-- `generate_report`: text format
-- Error handling: empty query, non-string input, invalid format
+- `analyze`: SELECT, JOIN, subquery, GROUP BY, ORDER BY, and LIMIT scenarios
+- `generate_report`: text and Markdown formats, with and without findings
+- `compare_queries`: complexity, JOIN count, SELECT *, and table differences
+- Error handling: empty query, non-string input, invalid analysis, and invalid format
+
+**CLI:**
+- `clean`: CSV, Excel, Parquet, and standard output
+- `detect`: anomaly flags to file and standard output
+- `report`: Markdown reports to file and standard output
+- `analyze`: text and Markdown SQL analysis
+- Version option and executable module entry point
 
 # Examples
 
@@ -294,7 +308,7 @@ pdt analyze "SELECT * FROM users WHERE age > 18"
 - **Type hints:** Full annotations for IDE support and static analysis.
 - **Docstrings:** NumPy-style documentation on all public classes and methods.
 - **Fail fast:** Clear error messages with actionable context.
-- **Test-driven:** 38 unit tests covering all modules and edge cases.
+- **Test-driven:** 95 unit tests covering all modules, the CLI, and edge cases.
 - **CI/CD:** GitHub Actions runs the full test suite on every push.
 
 ## Author
