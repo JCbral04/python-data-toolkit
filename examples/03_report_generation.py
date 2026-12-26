@@ -25,7 +25,7 @@ def main():
     # Markdown report
     md = generator.generate(
         format="markdown",
-        include_statistics=True,
+        include_stats=True,
         include_missing=True,
         sample_rows=3,
     )
